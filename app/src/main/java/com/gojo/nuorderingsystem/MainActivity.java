@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
 
+        // Login validation + Explicit Intent to the dashboard
         btnLogin.setOnClickListener(v -> {
             String username = etUsername.getText().toString().trim();
             String password = etPassword.getText().toString();
@@ -30,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(MainActivity.this, "Login Successful!",
                         Toast.LENGTH_SHORT).show();
 
-                // Explicit Intent + pass the username (never the password)
+                // Pass the username (never the password)
                 Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
                 intent.putExtra("username", username);
                 startActivity(intent);
@@ -39,5 +40,9 @@ public class MainActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT).show();
             }
         });
+
+        // Explicit Intent: open the registration screen
+        findViewById(R.id.txtRegister).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, RegistrationActivity.class)));
     }
 }
